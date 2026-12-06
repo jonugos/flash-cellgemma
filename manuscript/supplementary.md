@@ -108,7 +108,7 @@ These stratified active-vs.-inert metrics complement Table 2, Section 2.4, Secti
 | All A549 Chemical (Tahoe + SciPlex vs. A549 Inert) | 64 (48 / 16) | 0.5391 | 0.5391 | 0.7401 | 0.9167 | 0.9747 |
 | **Matched K562 Genetic (KD / CRISPRa vs. Real 0-DEG)** | **44 (28 / 16)** | **0.7232** | **0.7232** | **0.8475** | 0.5357 | 0.7197 |
 
-With $n_{\mathrm{null}} = 12$ real inert calibration controls per modality ($p_{\min} = 1/13 = 0.07692$), multiplicity-adjusted BH power at $q = 0.10$ equals 0.0000 (Bates et al., 2023 [Ref. 24] bound). Under marginal conformal selection ($p \le 0.10$), Flash inside matched K562 genetic screens detects 3/28 (10.71%) hits at 0.00% empirical FPR and 0.00% empirical FDR (5.26% power and 20.00% FDR across all A549 + K562).
+With $n_{\mathrm{null}} = 12$ real inert calibration controls per modality ($p_{\min} = 1/13 = 0.07692$), multiplicity-adjusted BH power at $q = 0.10$ equals 0.0000 (Bates et al., 2023 [Ref. 23] bound). Under marginal conformal selection ($p \le 0.10$), Flash inside matched K562 genetic screens detects 3/28 (10.71%) hits at 0.00% empirical FPR and 0.00% empirical FDR (5.26% power and 20.00% FDR across all A549 + K562).
 
 ---
 
