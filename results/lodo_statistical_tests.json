@@ -1,0 +1,134 @@
+[
+  {
+    "comparison": "PartA_Distill_LODO_vs_Naive (520 probes)",
+    "n_pairs": 520,
+    "mean_a": 0.4059352015073483,
+    "mean_b": -0.18101300659279027,
+    "mean_diff": 0.5869482081001387,
+    "median_diff": 0.6274652555584908,
+    "wilcoxon_stat": 26637.0,
+    "p_value": 4.1333240232677064e-33,
+    "q_value_bh": 2.893326816287394e-32
+  },
+  {
+    "comparison": "PartA_Distill_LODO_vs_SameMod (520 probes)",
+    "n_pairs": 520,
+    "mean_a": 0.4059352015073483,
+    "mean_b": -0.09275375512547983,
+    "mean_diff": 0.49868895663282814,
+    "median_diff": 0.09198775887489319,
+    "wilcoxon_stat": 32564.0,
+    "p_value": 1.0840806772911962e-24,
+    "q_value_bh": 3.7942823705191865e-24
+  },
+  {
+    "comparison": "PartA_Distill_LODO_vs_PooledNoCov (520 probes)",
+    "n_pairs": 520,
+    "mean_a": 0.4059352015073483,
+    "mean_b": 0.2251081156042906,
+    "mean_diff": 0.18082708590305768,
+    "median_diff": 0.038389891386032104,
+    "wilcoxon_stat": 52408.0,
+    "p_value": 7.83414250191589e-06,
+    "q_value_bh": 1.3709749378352808e-05
+  },
+  {
+    "comparison": "PartA_Distill_LODO_vs_Naive (N=13 assay means)",
+    "n_pairs": 13,
+    "mean_a": 0.40593846153846164,
+    "mean_b": -0.181,
+    "mean_diff": 0.5869384615384615,
+    "median_diff": 0.6607000000000001,
+    "wilcoxon_stat": 19.0,
+    "p_value": 0.068115234375,
+    "q_value_bh": 0.09370930989583333
+  },
+  {
+    "comparison": "PartA_Distill_LODO_vs_SameMod (N=13 assay means)",
+    "n_pairs": 13,
+    "mean_a": 0.40593846153846164,
+    "mean_b": -0.09276923076923078,
+    "mean_diff": 0.49870769230769246,
+    "median_diff": 0.11180000000000001,
+    "wilcoxon_stat": 20.0,
+    "p_value": 0.080322265625,
+    "q_value_bh": 0.09370930989583333
+  },
+  {
+    "comparison": "PartA_Distill_LODO_vs_PooledNoCov (N=13 assay means)",
+    "n_pairs": 13,
+    "mean_a": 0.40593846153846164,
+    "mean_b": 0.22510769230769231,
+    "mean_diff": 0.18083076923076927,
+    "median_diff": 0.04750000000000004,
+    "wilcoxon_stat": 38.0,
+    "p_value": 0.635498046875,
+    "q_value_bh": 0.635498046875
+  },
+  {
+    "comparison": "PartA_Distill_LPO_vs_PooledNoCov (520 probes)",
+    "n_pairs": 520,
+    "mean_a": -0.103903988806101,
+    "mean_b": 0.2251081156042906,
+    "mean_diff": -0.3290121044103916,
+    "median_diff": -0.05024641752243042,
+    "wilcoxon_stat": 51736.5,
+    "p_value": 3.0778634067548214e-06,
+    "q_value_bh": 7.181681282427917e-06
+  },
+  {
+    "comparison": "PartB_RealH5ad_LODO_vs_Naive (N=240)",
+    "n_pairs": 240,
+    "mean_a": -0.37218429166666667,
+    "mean_b": -0.7051086249999999,
+    "mean_diff": 0.3329243333333333,
+    "median_diff": 0.012720000000000009,
+    "wilcoxon_stat": 9832.0,
+    "p_value": 7.69697643691737e-05,
+    "q_value_bh": 0.0001282829406152895
+  },
+  {
+    "comparison": "PartB_RealH5ad_LODO_vs_SameMod (N=240)",
+    "n_pairs": 240,
+    "mean_a": -0.37218429166666667,
+    "mean_b": -0.8103854166666667,
+    "mean_diff": 0.4382011250000001,
+    "median_diff": 0.16767,
+    "wilcoxon_stat": 8830.0,
+    "p_value": 2.608545816044024e-07,
+    "q_value_bh": 6.521364540110059e-07
+  },
+  {
+    "comparison": "PartB_RealH5ad_LODO_vs_PooledNoCov (N=240)",
+    "n_pairs": 240,
+    "mean_a": -0.37218429166666667,
+    "mean_b": -0.6727017916666668,
+    "mean_diff": 0.3005175,
+    "median_diff": 0.005080000000000015,
+    "wilcoxon_stat": 9857.0,
+    "p_value": 0.00017470557912611703,
+    "q_value_bh": 0.00021838197390764628
+  },
+  {
+    "comparison": "PartB_RealH5ad_LPO_vs_PooledNoCov (N=240)",
+    "n_pairs": 240,
+    "mean_a": -0.4167865,
+    "mean_b": -0.6727017916666668,
+    "mean_diff": 0.25591529166666666,
+    "median_diff": -0.06639999999999999,
+    "wilcoxon_stat": 12171.0,
+    "p_value": 0.43815080152974306,
+    "q_value_bh": 0.4381508015297431
+  },
+  {
+    "comparison": "PartB_RealH5ad_LODO_vs_Native (N=240)",
+    "n_pairs": 240,
+    "mean_a": -0.37218429166666667,
+    "mean_b": -0.1596478333333333,
+    "mean_diff": -0.21253645833333332,
+    "median_diff": -0.252315,
+    "wilcoxon_stat": 8138.0,
+    "p_value": 6.77174159204106e-09,
+    "q_value_bh": 3.38587079602053e-08
+  }
+]

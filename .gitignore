@@ -1,0 +1,32 @@
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Credentials & Environment Files
+.env*
+*.key
+*.pem
+
+# Raw Datasets, Weights, Checkpoints, & Cached Assets (>20 MB)
+data/
+shared/data_cache/
+shared/hf_assets/*.json
+results/gpu_benchmark_checkpoint.pkl
+*.h5ad
+*.npz
+*.pkl
+*.safetensors
+*.parquet
+*.tar
+*.gz
+*.zip
+*.bin
+
+# Scratch & Temporary Files
+figures/_tmp_*
+_tmp_*
+*.local.md

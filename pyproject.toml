@@ -1,0 +1,49 @@
+[project]
+name = "flash-cellgemma"
+version = "1.0.0"
+description = "FlashCellGemma: Single-pass logit readout, covariate-conditioned cross-assay decoding, and full-gene conformal risk control for autoregressive virtual-cell models"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "João Rocha-Gomes", email = "jngomes@med.up.pt" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/jonugos/flash-cellgemma"
+
+[project.optional-dependencies]
+core = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "anndata>=0.10",
+    "scanpy>=1.10",
+    "statsmodels>=0.14",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "safetensors>=0.4",
+    "huggingface-hub>=0.25",
+]
+llm = [
+    "torch>=2.5",
+    "transformers>=4.49",
+    "accelerate>=1.0",
+    "bitsandbytes>=0.45",
+    "peft>=0.13",
+]
+pdf = [
+    "typst>=0.15",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flash_cellgemma", "shared/src/cellgemma_shared"]
+
+[tool.uv]
+package = true
