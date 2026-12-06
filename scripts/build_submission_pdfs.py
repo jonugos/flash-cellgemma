@@ -146,10 +146,11 @@ def _tex_block_to_typst(expr: str) -> str:
     return f"\n#align(center)[$ {inner} $]\n"
 
 
-def _parse_author_block(block_html: str) -> tuple[str, list[str], str, str]:
+def _parse_author_block(block_html: str) -> tuple[str, list[str], str, str, str]:
     name = r"João Rocha-Gomes, MD, MSc#super[1,\*]"
     affils: list[str] = []
     corresp = "jngomes@med.up.pt"
+    orcid = ""
     meta = ""
     for line in block_html.splitlines():
         if 'class="author-name"' in line:
@@ -164,11 +165,14 @@ def _parse_author_block(block_html: str) -> tuple[str, list[str], str, str]:
             m = re.search(r'href="mailto:([^"]+)"', line)
             if m:
                 corresp = m.group(1)
+            m_orc = re.search(r'href="https://orcid\.org/([^"]+)"', line)
+            if m_orc:
+                orcid = m_orc.group(1).strip()
         elif 'class="meta-line"' in line:
             m = re.search(r'class="meta-line">(.*?)</div>', line)
             if m:
                 meta = m.group(1).strip()
-    return name, affils, corresp, meta
+    return name, affils, corresp, orcid, meta
 
 
 def _render_inline_text(
@@ -490,6 +494,7 @@ def _build_typst_document(md_path: Path, short_title: str, doc_kind: str) -> str
     author_name = r"João Rocha-Gomes, MD, MSc#super[1,\*]"
     affils: list[str] = []
     corresp = "jngomes@med.up.pt"
+    orcid = ""
     meta_line = ""
     body_blocks: list[str] = []
     abstract_blocks: list[str] = []
@@ -550,7 +555,7 @@ def _build_typst_document(md_path: Path, short_title: str, doc_kind: str) -> str
             continue
 
         if tk.type == "html_block" and 'class="author-header"' in tk.content:
-            author_name, affils, corresp, meta_line = _parse_author_block(tk.content)
+            author_name, affils, corresp, orcid, meta_line = _parse_author_block(tk.content)
             i += 1
             continue
 
@@ -708,6 +713,7 @@ def _build_typst_document(md_path: Path, short_title: str, doc_kind: str) -> str
     short_esc = _escape_typst(short_title)
     kind_esc = _escape_typst(doc_kind)
     corresp_esc = _escape_typst(corresp)
+    orcid_typ = f' · ORCID: #link("https://orcid.org/{orcid}")[{_escape_typst(orcid)}]' if orcid else ""
     preamble = f"""
 #set page(
   paper: "us-letter",
@@ -761,7 +767,7 @@ def _build_typst_document(md_path: Path, short_title: str, doc_kind: str) -> str
 #text(size: 10.4pt, weight: "bold")[{author_name}]
 #v(0.25em)
 {affil_typ}
-#par(spacing: 0.30em)[#text(size: 8.5pt, style: "italic")[#super[\\*]Correspondence: #link("mailto:{corresp}")[{corresp_esc}]]]{meta_typ}
+#par(spacing: 0.30em)[#text(size: 8.5pt, style: "italic")[#super[\\*]Correspondence: #link("mailto:{corresp}")[{corresp_esc}]{orcid_typ}]]{meta_typ}
 {abstract_typ}
 {disclaimer_typ}
 #v(0.4em)

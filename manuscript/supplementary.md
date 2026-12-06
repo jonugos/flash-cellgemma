@@ -3,7 +3,7 @@
 <div class="author-header">
 <div class="author-name">João Rocha-Gomes, MD, MSc<sup>1,*</sup></div>
 <div class="affil-line"><sup>1</sup> RISE-Health, Faculty of Medicine, University of Porto, Alameda Prof. Hernâni Monteiro, 4200-319 Porto, Portugal</div>
-<div class="corresp-line"><sup>*</sup> Correspondence: <a href="mailto:jngomes@med.up.pt">jngomes@med.up.pt</a></div>
+<div class="corresp-line"><sup>*</sup> Correspondence: <a href="mailto:jngomes@med.up.pt">jngomes@med.up.pt</a> · ORCID: <a href="https://orcid.org/0000-0002-8306-4952">0000-0002-8306-4952</a></div>
 </div>
 
 ---
@@ -114,7 +114,7 @@ With $n_{\mathrm{null}} = 12$ real inert calibration controls per modality ($p_{
 
 ## Reproducibility Ledger
 
-All scripts, checkpoints, and outputs are self-contained inside `https://github.com/jonugos/flash-cellgemma` (with companion forensic audit artifacts at `https://github.com/jonugos/virtual-cell-audit`):
+All scripts, checkpoints, and outputs are self-contained inside `https://github.com/jonugos/flash-cellgemma` (Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902490`; v1.0.0 `https://doi.org/10.5281/zenodo.24902491`), paired with the companion forensic audit preprint (`BIORXIV/2026/771718`) and artifacts at `https://github.com/jonugos/virtual-cell-audit` (Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902487`; v1.0.0 `https://doi.org/10.5281/zenodo.24902488`) and related CRISPR screen-ontology benchmark artifacts at `https://github.com/jonugos/crispr-screen-hygiene-case-study`:
 - `src/setup_fonts.py`: Automated static DM Sans font installation (`assets/fonts/`).
 - `src/prepare_real_eval_splits.py`: Training-disjoint 200-condition evaluation split builder (`results/eval_split_manifest.json`).
 - `src/flash_cellgemma/{logit_extractor,unified_decoder,conformal,metrics}.py`: Core single-pass extractor, `UnifiedAssayDecoder`, full-gene `MondrianConformalCalibrator`, `MondrianRiskControlCalibrator`, `PerturbationNullCalibrator`, and `cell-eval` metrics.
