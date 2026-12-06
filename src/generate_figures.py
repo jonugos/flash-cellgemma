@@ -468,11 +468,11 @@ def make_fig2(per_cond: list[dict]) -> None:
 
 
 def make_fig3(assay_meta: list[dict], pair_rows: list[dict]) -> None:
-    """Fig 3: White-Gutter 13x13 Waffle Matrix (TwoSlopeNorm vcenter=0) + 11-Fold Dispersion Span w/ adjustText."""
+    """Fig 3: White-Gutter 13x13 Waffle Matrix (TwoSlopeNorm vcenter=0) + 11-Fold Dispersion Span."""
     from matplotlib.ticker import NullFormatter
 
-    fig = plt.figure(figsize=(7.2, 3.65))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.18, 1.0], wspace=0.56)
+    fig = plt.figure(figsize=(8.2, 3.65))
+    gs = fig.add_gridspec(1, 2, width_ratios=[0.95, 1.55], wspace=0.52)
 
     ordered = ["sciplex", "emeraldbay", "tahoe", "tisch", "dong", "k562", "rpe1", "hepg2", "jurkat", "norman", "vcc", "parse", "l1000"]
     idx_map = {n: i for i, n in enumerate(ordered)}
@@ -495,41 +495,43 @@ def make_fig3(assay_meta: list[dict], pair_rows: list[dict]) -> None:
 
     ordered_disp = [ASSAY_DISPLAY[k] for k in ordered]
     ax0.set_xticks(np.arange(13))
-    ax0.set_xticklabels(ordered_disp, rotation=45, ha="right", fontsize=6.5)
+    ax0.set_xticklabels(ordered_disp, rotation=45, ha="right", fontsize=6.4)
     ax0.set_yticks(np.arange(13))
-    ax0.set_yticklabels(ordered_disp, fontsize=6.5)
+    ax0.set_yticklabels(ordered_disp, fontsize=6.4)
     ax0.set_xlabel("Target Held-Out Assay")
     ax0.set_ylabel("Source ExpressionDecoder")
-    ax0.set_title(r"a  13 × 13 Transfer Waffle Matrix (Centered $R^2 = 0$)", loc="left", pad=6)
+    ax0.set_title(r"a  13 × 13 Transfer Matrix (Centered $R^2 = 0$)", loc="left", pad=6, fontsize=8.6)
     for i in range(13):
         for j in range(13):
             v = mat[i, j]
             tc = "white" if (v < -1.1 or v > 0.62) else DM["dark"]
-            ax0.text(j, i, f"{v:.1f}" if abs(v) >= 0.05 else "0.0", ha="center", va="center", fontsize=5.0, color=tc)
-    cb = fig.colorbar(im, ax=ax0, fraction=0.044, pad=0.03)
-    cb.set_label(r"Cross-Assay Transfer $R^2$ (clipped at $-2.0$)", fontsize=6.8)
-    cb.ax.tick_params(labelsize=6.5)
+            ax0.text(j, i, f"{v:.1f}" if abs(v) >= 0.05 else "0.0", ha="center", va="center", fontsize=4.9, color=tc)
+    cb = fig.colorbar(im, ax=ax0, fraction=0.042, pad=0.026)
+    cb.set_label(r"Cross-Assay Transfer $R^2$ (clipped at $-2.0$)", fontsize=6.6)
+    cb.ax.tick_params(labelsize=6.4)
 
-    # Panel b: Assay Physics Scaling with deterministic non-overlapping offsets
+    # Panel b: Assay Physics Scaling with wide aspect, decimal ticks, and deterministic offsets
     ax1 = fig.add_subplot(gs[0, 1])
+    mod_order = {"Chemical": 0, "Genetic": 1, "Cytokine": 2, "Clinical": 3}
     mod_colors = {"Chemical": DM["crimson"], "Genetic": DM["blue"], "Cytokine": DM["teal"], "Clinical": DM["purple"]}
     label_offsets = {
-        "sciplex": (11, -3, "left", "center"),
-        "emeraldbay": (11, -1, "left", "center"),
-        "tahoe": (-2, 11, "left", "bottom"),
-        "dong": (-10, -8, "right", "top"),
-        "tisch": (-10, 7, "right", "bottom"),
-        "k562": (-14, 1, "right", "center"),
-        "jurkat": (12, -8, "left", "top"),
-        "norman": (11, -22, "left", "top"),
-        "vcc": (-6, -15, "center", "top"),
-        "rpe1": (-10, 6, "right", "bottom"),
-        "hepg2": (11, 8, "left", "bottom"),
-        "parse": (10, 3, "left", "center"),
-        "l1000": (-11, 0, "right", "center"),
+        "sciplex": (12, -1, "left", "center"),
+        "emeraldbay": (12, -2, "left", "center"),
+        "tahoe": (12, 6, "left", "bottom"),
+        "dong": (-14, -6, "right", "top"),
+        "tisch": (-14, 6, "right", "bottom"),
+        "k562": (-18, 2, "right", "center"),
+        "jurkat": (10, 14, "left", "bottom"),
+        "norman": (17, -6, "left", "top"),
+        "vcc": (-13, -12, "right", "top"),
+        "rpe1": (-18, 7, "right", "bottom"),
+        "hepg2": (15, 7, "left", "bottom"),
+        "parse": (12, 0, "left", "center"),
+        "l1000": (-13, 0, "right", "center"),
     }
+    sorted_meta = sorted(assay_meta, key=lambda m: (mod_order.get(m["modality"], 99), m["decoder"]))
     plotted = set()
-    for m in assay_meta:
+    for m in sorted_meta:
         dec_name = m["decoder"]
         mod = m["modality"]
         col = mod_colors.get(mod, DM["slate"])
@@ -543,24 +545,44 @@ def make_fig3(assay_meta: list[dict], pair_rows: list[dict]) -> None:
         ax1.annotate(
             ASSAY_DISPLAY.get(dec_name, dec_name),
             xy=(xv, yv), xytext=(dx, dy), textcoords="offset points",
-            ha=ha, va=va, fontsize=6.4,
+            ha=ha, va=va, fontsize=6.6,
             fontweight="bold" if dec_name in ("tahoe", "sciplex", "k562", "l1000", "parse") else "normal",
             color=DM["dark"],
-            arrowprops=dict(arrowstyle="-", color=DM["slate"], lw=0.55, alpha=0.75, shrinkA=0, shrinkB=2),
+            arrowprops=dict(arrowstyle="-", color=DM["slate"], lw=0.6, alpha=0.8, shrinkA=0, shrinkB=2.5),
             zorder=5,
         )
     ax1.set_xscale("log")
     ax1.set_yscale("log")
-    ax1.set_xlim(0.17, 4.6)
-    ax1.set_ylim(0.0009, 0.65)
-    ax1.set_xticks([0.2, 0.5, 1.0, 2.0, 4.0])
-    ax1.set_xticklabels(["0.2", "0.5", "1.0", "2.0", "4.0"])
+    ax1.set_xlim(0.20, 3.30)
+    ax1.set_ylim(0.00095, 0.48)
+    xticks = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
+    ax1.set_xticks(xticks)
+    ax1.set_xticklabels(["0.25", "0.5", "0.75", "1.0", "1.5", "2.0", "3.0"])
+    yticks = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4]
+    ax1.set_yticks(yticks)
+    ax1.set_yticklabels(["0.001", "0.002", "0.005", "0.01", "0.02", "0.05", "0.1", "0.2", "0.4"])
+    ax1.minorticks_off()
     ax1.xaxis.set_minor_formatter(NullFormatter())
-    ax1.set_xlabel(r"Baseline Expression Dispersion $\sigma_{x,\mathrm{base}}$ (log)")
-    ax1.set_ylabel(r"Mean Perturbation Shift $|\bar{\Delta}_{\mathrm{global}}|$ (log)")
-    ax1.set_title("b  11-Fold Dispersion Span (59-Fold Mean Span)", loc="left", pad=6)
-    ax1.legend(title="Modality", loc="upper left", frameon=True, edgecolor=DM["border"], fontsize=6.4, title_fontsize=6.8)
-    ax1.grid(True, which="both", ls=":", alpha=0.35)
+    ax1.yaxis.set_minor_formatter(NullFormatter())
+    ax1.set_xlabel(r"Baseline Expression Dispersion $\sigma_{x,\mathrm{base}}$ (log scale)")
+    ax1.set_ylabel(r"Mean Perturbation Shift $|\bar{\Delta}_{\mathrm{global}}|$ (log scale)")
+    ax1.set_title("b  11-Fold Dispersion & 208-Fold Shift Span", loc="left", pad=6, fontsize=8.6)
+    ax1.legend(
+        title="Assay Modality",
+        loc="upper left",
+        ncol=2,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.94,
+        edgecolor=DM["border"],
+        fontsize=6.5,
+        title_fontsize=6.8,
+        columnspacing=0.95,
+        handletextpad=0.4,
+        borderpad=0.45,
+    )
+    ax1.grid(True, which="major", ls="--", lw=0.55, color="#D2D6DC", alpha=0.80, zorder=0)
+    ax1.grid(False, which="minor")
 
     _save(fig, "fig3_cross_assay_matrix")
 
@@ -728,6 +750,13 @@ def _audit_pdf_fonts() -> None:
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Generate DeepMind-styled publication figures.")
+    parser.add_argument("--fig", default="all", help="Figure to generate: 'all', '1'..'5', or 'fig1'..'fig5'.")
+    args = parser.parse_args()
+    sel = str(args.fig).lower().removeprefix("fig")
+
     _configure_rc()
     assay_meta = json.loads((RESULTS_DIR / "assay_decoder_metadata.json").read_text(encoding="utf-8"))
     pair_rows = _read_csv(RESULTS_DIR / "pairwise_13x13_decoder_transfer.csv")
@@ -738,13 +767,18 @@ def main() -> None:
     cov_rows = _read_csv(RESULTS_DIR / "conformal_coverage_curve.csv")
     hit_eval = json.loads((RESULTS_DIR / "conformal_hit_separation.json").read_text(encoding="utf-8"))
 
-    make_fig1(gpu_sum, per_cond)
-    make_fig2(per_cond)
-    make_fig3(assay_meta, pair_rows)
-    make_fig4(lodo_rows, lodo_sum)
-    make_fig5(cov_rows, hit_eval)
+    if sel in ("all", "1"):
+        make_fig1(gpu_sum, per_cond)
+    if sel in ("all", "2"):
+        make_fig2(per_cond)
+    if sel in ("all", "3"):
+        make_fig3(assay_meta, pair_rows)
+    if sel in ("all", "4"):
+        make_fig4(lodo_rows, lodo_sum)
+    if sel in ("all", "5"):
+        make_fig5(cov_rows, hit_eval)
     _audit_pdf_fonts()
-    print("All 5 DeepMind-styled publication figures generated successfully!")
+    print("Publication figure generation complete!")
 
 
 if __name__ == "__main__":
