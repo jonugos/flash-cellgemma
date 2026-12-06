@@ -28,20 +28,3 @@ references:
     doi: "10.5281/zenodo.24902490"
     url: "https://github.com/jonugos/flash-cellgemma"
     year: 2026
-  - type: article
-    title: "Benchmark Shortcuts, Literature Bias, and Clinical Confounding in Virtual-Cell Foundation Models"
-    authors:
-      - family-names: Rocha-Gomes
-        given-names: João
-        orcid: "https://orcid.org/0000-0002-8306-4952"
-    doi: "10.5281/zenodo.24902487"
-    url: "https://github.com/jonugos/virtual-cell-audit"
-    year: 2026
-  - type: software
-    title: "Screen-level assay ontology and sample-linked metadata prevent bidirectional format confounding in multi-format CRISPR screens"
-    authors:
-      - family-names: Rocha-Gomes
-        given-names: João
-        orcid: "https://orcid.org/0000-0002-8306-4952"
-    url: "https://github.com/jonugos/crispr-screen-hygiene-case-study"
-    year: 2026

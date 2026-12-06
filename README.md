@@ -4,7 +4,7 @@
 
 Reproducible software package, cross-assay decoder checkpoints, benchmark tables, vector figures, and preprint manuscript for **FlashCellGemma** (*FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models*; Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902490`, `v1.0.0` DOI `https://doi.org/10.5281/zenodo.24902491`).
 
-> **Companion & Related Repositories:** For the systematic audit of statistical benchmark shortcuts, STRING/ChEMBL/chromatin biases, demographic/clinical confounding (`EquiCalib`), and target-safety gating in `CellGemma`, see [`jonugos/virtual-cell-audit`](https://github.com/jonugos/virtual-cell-audit) (Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902487`; `v1.0.0` `https://doi.org/10.5281/zenodo.24902488`). For the related multi-format CRISPR screen-ontology and donor-overlap benchmark, see [`jonugos/crispr-screen-hygiene-case-study`](https://github.com/jonugos/crispr-screen-hygiene-case-study). Author ORCID: `https://orcid.org/0000-0002-8306-4952`.
+> **Author:** João Rocha-Gomes, MD, MSc (RISE-Health, Faculty of Medicine, University of Porto · ORCID `https://orcid.org/0000-0002-8306-4952`).
 
 ## Repository Contents
 
