@@ -1,8 +1,10 @@
 # FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration
 
-Reproducible software package, cross-assay decoder checkpoints, benchmark tables, vector figures, and preprint manuscript for **FlashCellGemma** (*FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models*).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902490.svg)](https://doi.org/10.5281/zenodo.24902490)
 
-> **Companion Forensic Audit:** For the systematic audit of statistical benchmark shortcuts, STRING/ChEMBL/chromatin biases, demographic/clinical confounding (`EquiCalib`), and target-safety gating in `CellGemma`, see [`jonugos/virtual-cell-audit`](https://github.com/jonugos/virtual-cell-audit).
+Reproducible software package, cross-assay decoder checkpoints, benchmark tables, vector figures, and preprint manuscript for **FlashCellGemma** (*FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models*; Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902490`, `v1.0.0` DOI `https://doi.org/10.5281/zenodo.24902491`).
+
+> **Companion Forensic Audit:** For the systematic audit of statistical benchmark shortcuts, STRING/ChEMBL/chromatin biases, demographic/clinical confounding (`EquiCalib`), and target-safety gating in `CellGemma`, see [`jonugos/virtual-cell-audit`](https://github.com/jonugos/virtual-cell-audit) (`https://doi.org/10.5281/zenodo.24902487`).
 
 ## Repository Contents
 

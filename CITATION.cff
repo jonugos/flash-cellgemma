@@ -4,6 +4,7 @@ title: "FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for 
 type: software
 license: MIT
 repository-code: "https://github.com/jonugos/flash-cellgemma"
+doi: "10.5281/zenodo.24902490"
 authors:
   - family-names: Rocha-Gomes
     given-names: João
