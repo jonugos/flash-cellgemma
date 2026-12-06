@@ -60,7 +60,7 @@ These stratified breakdowns and paired Wilcoxon signed-rank tests expand Table 1
 
 ## Supplementary Note S3: Complete 13-Domain & Real `.h5ad` Decoder Transfer Tables (H2)
 
-The domain-level teacher distillation and held-out `.h5ad` tables below support Section 2.3, Section 4.2, and Figures 3–4 of the main manuscript.
+The domain-level teacher distillation and held-out `.h5ad` tables below (evaluating both leave-one-dataset-out, LODO, and leave-platform-out, LPO, where sister lines from the same assay family are withheld) support Section 2.3, Section 4.2, and Figures 3–4 of the main manuscript.
 
 ### Supplementary Table S3 | Part A: 13-Domain Teacher-MLP Functional Distillation (520 Probe Conditions; `UnifiedAssayDecoder` = 22,982 params)
 
