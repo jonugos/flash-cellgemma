@@ -87,6 +87,7 @@ def _tex_to_typst_math(expr: str) -> str:
         s = _replace_macro_arg(s, r"\hat", lambda a: f"hat({a})")
         s = _replace_macro_arg(s, r"\tilde", lambda a: f"tilde({a})")
         s = _replace_macro_arg(s, r"\mathbb", lambda a: a + a if a in "RNZCQ" else a)
+        s = _replace_macro_arg(s, r"\mathcal", lambda a: f"cal({a})")
 
     for op in ("_", "^"):
         pat_sc = re.compile(re.escape(op) + r"\{")
@@ -97,12 +98,21 @@ def _tex_to_typst_math(expr: str) -> str:
             s = s[: m.start()] + f"{op}({inner})" + s[end:]
 
     s = s.replace(r"\arg\max", 'op("arg max", limits: #true)')
-    s = s.replace(r"\mid", " mid(|) ")
-    s = s.replace(r"\times", " times ")
-    s = s.replace(r"\le", " <= ").replace(r"\leq", " <= ")
-    s = s.replace(r"\ge", " >= ").replace(r"\geq", " >= ")
-    s = s.replace(r"\to", " -> ")
-    s = s.replace(r"\in", " in ")
+    s = re.sub(r"\\left\s*", "", s)
+    s = re.sub(r"\\right\s*", "", s)
+    for pat_tex, rep_typ in (
+        (r"\\mid", " mid(|) "),
+        (r"\\times", " times "),
+        (r"\\neq", " != "),
+        (r"\\approx", " approx "),
+        (r"\\sim", " tilde.op "),
+        (r"\\sum", " sum "),
+        (r"\\leq?", " <= "),
+        (r"\\geq?", " >= "),
+        (r"\\to", " -> "),
+        (r"\\in", " in "),
+    ):
+        s = re.sub(pat_tex + r"(?![A-Za-z])", rep_typ, s)
     s = s.replace(r"\qquad", " wide ").replace(r"\quad", " quad ").replace(r"\,", " thin ")
     s = s.replace(r"\%", "%").replace(r"\_", "_")
 
@@ -114,6 +124,7 @@ def _tex_to_typst_math(expr: str) -> str:
         r"\delta": "delta",
         r"\epsilon": "epsilon",
         r"\varepsilon": "epsilon.alt",
+        r"\eta": "eta",
         r"\theta": "theta",
         r"\lambda": "lambda",
         r"\mu": "mu",

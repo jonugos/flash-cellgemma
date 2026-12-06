@@ -116,7 +116,7 @@ With $n_{\mathrm{null}} = 12$ real inert calibration controls per modality ($p_{
 
 All scripts, checkpoints, and outputs are self-contained inside `https://github.com/jonugos/flash-cellgemma` (with companion forensic audit artifacts at `https://github.com/jonugos/virtual-cell-audit`):
 - `src/setup_fonts.py`: Automated static DM Sans font installation (`assets/fonts/`).
-- `src/prepare_real_eval_splits.py`: Zero-leakage 200-condition SFT-clean split builder (`results/eval_split_manifest.json`).
+- `src/prepare_real_eval_splits.py`: Training-disjoint 200-condition evaluation split builder (`results/eval_split_manifest.json`).
 - `src/flash_cellgemma/{logit_extractor,unified_decoder,conformal,metrics}.py`: Core single-pass extractor, `UnifiedAssayDecoder`, full-gene `MondrianConformalCalibrator`, `MondrianRiskControlCalibrator`, `PerturbationNullCalibrator`, and `cell-eval` metrics.
 - `src/run_lodo_decoder_benchmark.py`: 13-domain cross-assay distillation (520 probes) and real `.h5ad` LODO transfer (240 conditions across 6 datasets).
 - `src/run_gpu_cellgemma_benchmark.py`: Paired RTX 5060 benchmark across 200 conditions (`max_new_tokens = 1,024`, M=10 distinct control cells).

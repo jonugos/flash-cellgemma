@@ -4,7 +4,7 @@
 
 - **Evaluation Splits:** `200` curated experimental conditions (`72` calibration + `128` paired test: `84` verified unseen zero-shot active + `12` `SciPlex 3` in-corpus assay reference active + `32` cell-line/dose-matched 0-DEG inert; all `128` test conditions paired across `M = 10` distinct-control-cell AR rollouts at `max_new_tokens = 1024` = `1280` rollouts).
 
-- **Leakage & QC Audit:** `smiles_sft_train_leak=0`, `tahoe_sciplex_overlap=0`, `hgnc_sft_train_leak=0`, `smiles_cal_test_intersection=0`, `hgnc_cal_test_intersection=0`, `norman_gene_cal_test_intersection=0`, `max_inert_n_sig_fdr05=0`, `max_inert_wilcoxon=1.2328`.
+- **Split Disjointness & Negative-Control Audit:** `smiles_sft_train_leak=0`, `tahoe_sciplex_overlap=0`, `hgnc_sft_train_leak=0`, `smiles_cal_test_intersection=0`, `hgnc_cal_test_intersection=0`, `norman_gene_cal_test_intersection=0`, `max_inert_n_sig_fdr05=0`, `max_inert_wilcoxon=1.2328`.
 
 ## Table 1A (Primary Headline). Verified Unseen Zero-Shot Perturbations (n = 84, excl. SciPlex 3)
 

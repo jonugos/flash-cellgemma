@@ -66,7 +66,7 @@ def main() -> None:
     )
     la = manifest["leakage_audit"]
     lines.append(
-        f"- **Leakage & QC Audit:** `smiles_sft_train_leak={la['smiles_sft_train_leak']}`, "
+        f"- **Split Disjointness & Negative-Control Audit:** `smiles_sft_train_leak={la['smiles_sft_train_leak']}`, "
         f"`tahoe_sciplex_overlap={la.get('tahoe_sciplex_overlap', 0)}`, "
         f"`hgnc_sft_train_leak={la['hgnc_sft_train_leak']}`, "
         f"`smiles_cal_test_intersection={la['smiles_cal_test_intersection']}`, "

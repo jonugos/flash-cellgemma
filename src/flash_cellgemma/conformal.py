@@ -491,7 +491,7 @@ class MondrianConformalCalibrator:
 
 
 class MondrianRiskControlCalibrator:
-    """Zero-leakage Mondrian Conformal Risk Control (CRC; Angelopoulos et al., ICLR 2024) for Top-K true DEGs.
+    """Out-of-sample Mondrian Conformal Risk Control (CRC; Angelopoulos et al., ICLR 2024) for Top-K true DEGs.
 
     Combines purely observable Mondrian rank-bin multipliers (fixed a-priori with zero calibration-label
     fitting inside the local scale) with Theorem 1 Conformal Risk Control over perturbation-level Top-K

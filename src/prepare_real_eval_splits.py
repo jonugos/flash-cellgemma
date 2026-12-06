@@ -970,7 +970,7 @@ def main() -> None:
             ic["is_active"] = is_act
             all_selected.append(ic)
 
-    # Strict zero-leakage and inertness verification assertions
+    # Disjoint split and negative-control verification assertions
     cal_chem_ids = {c["canonical_id"] for c in chem_cal_active + chem_cal_inert}
     test_chem_ids = {c["canonical_id"] for c in chem_test_active + chem_test_inert}
     cal_gen_ids = {c["canonical_id"] for c in gen_cal_active + gen_cal_inert}
