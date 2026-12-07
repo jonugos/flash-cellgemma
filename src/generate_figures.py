@@ -468,11 +468,15 @@ def make_fig2(per_cond: list[dict]) -> None:
 
 
 def make_fig3(assay_meta: list[dict], pair_rows: list[dict]) -> None:
-    """Fig 3: White-Gutter 13x13 Waffle Matrix (TwoSlopeNorm vcenter=0) + 11-Fold Dispersion Span."""
-    from matplotlib.ticker import NullFormatter
+    """Fig 3: Matched-scale 13x13 Transfer Matrix (left) and Semi-Log Assay Dispersion Span (right)."""
+    from matplotlib.ticker import LogFormatterMathtext, LogLocator, MultipleLocator, NullFormatter
 
-    fig = plt.figure(figsize=(8.2, 3.65))
-    gs = fig.add_gridspec(1, 2, width_ratios=[0.95, 1.55], wspace=0.52)
+    fig = plt.figure(figsize=(7.50, 3.70))
+    panel_h = 2.54 / 3.70
+    bottom_y = 0.205
+    ax0 = fig.add_axes([0.090, bottom_y, 2.54 / 7.50, panel_h])
+    cax = fig.add_axes([0.436, bottom_y, 0.013, panel_h])
+    ax1 = fig.add_axes([0.618, bottom_y, 0.368, panel_h])
 
     ordered = ["sciplex", "emeraldbay", "tahoe", "tisch", "dong", "k562", "rpe1", "hepg2", "jurkat", "norman", "vcc", "parse", "l1000"]
     idx_map = {n: i for i, n in enumerate(ordered)}
@@ -482,9 +486,8 @@ def make_fig3(assay_meta: list[dict], pair_rows: list[dict]) -> None:
         if s in idx_map and t in idx_map:
             mat[idx_map[s], idx_map[t]] = float(r["clipped_r2"])
 
-    ax0 = fig.add_subplot(gs[0, 0])
     norm = TwoSlopeNorm(vmin=-2.0, vcenter=0.0, vmax=1.0)
-    im = ax0.imshow(mat, cmap="RdBu", norm=norm, aspect="equal")
+    im = ax0.imshow(mat, cmap="RdBu", norm=norm, aspect="auto")
     # Crisp white gutters separating waffle cells
     ax0.set_xticks(np.arange(-0.5, 13, 1), minor=True)
     ax0.set_yticks(np.arange(-0.5, 13, 1), minor=True)
@@ -495,39 +498,39 @@ def make_fig3(assay_meta: list[dict], pair_rows: list[dict]) -> None:
 
     ordered_disp = [ASSAY_DISPLAY[k] for k in ordered]
     ax0.set_xticks(np.arange(13))
-    ax0.set_xticklabels(ordered_disp, rotation=45, ha="right", fontsize=6.4)
+    ax0.set_xticklabels(ordered_disp, rotation=45, ha="right", fontsize=6.8)
     ax0.set_yticks(np.arange(13))
-    ax0.set_yticklabels(ordered_disp, fontsize=6.4)
-    ax0.set_xlabel("Target Held-Out Assay")
-    ax0.set_ylabel("Source ExpressionDecoder")
-    ax0.set_title(r"a  13 × 13 Transfer Matrix (Centered $R^2 = 0$)", loc="left", pad=6, fontsize=8.6)
+    ax0.set_yticklabels(ordered_disp, fontsize=6.8)
+    ax0.set_xlabel("Target Held-Out Assay", fontsize=8.0)
+    ax0.set_ylabel("Source ExpressionDecoder", fontsize=8.0)
+    ax0.set_title(r"a  13 × 13 Cross-Assay Transfer $R^2$", loc="left", pad=6, fontsize=8.8)
     for i in range(13):
         for j in range(13):
             v = mat[i, j]
             tc = "white" if (v < -1.1 or v > 0.62) else DM["dark"]
-            ax0.text(j, i, f"{v:.1f}" if abs(v) >= 0.05 else "0.0", ha="center", va="center", fontsize=4.9, color=tc)
-    cb = fig.colorbar(im, ax=ax0, fraction=0.042, pad=0.026)
-    cb.set_label(r"Cross-Assay Transfer $R^2$ (clipped at $-2.0$)", fontsize=6.6)
-    cb.ax.tick_params(labelsize=6.4)
+            ax0.text(j, i, f"{v:.1f}" if abs(v) >= 0.05 else "0.0", ha="center", va="center", fontsize=5.5, color=tc)
+    cb = fig.colorbar(im, cax=cax)
+    cb.set_ticks([-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0])
+    cb.set_label(r"Transfer $R^2$ (clipped at $-2.0$)", fontsize=7.0)
+    cb.ax.tick_params(labelsize=6.5)
 
-    # Panel b: Assay Physics Scaling with wide aspect, decimal ticks, and deterministic offsets
-    ax1 = fig.add_subplot(gs[0, 1])
+    # Panel b: Standard Semi-Log Plot (Linear X anchored at 0; Log10 Y across 3 full decades)
     mod_order = {"Chemical": 0, "Genetic": 1, "Cytokine": 2, "Clinical": 3}
     mod_colors = {"Chemical": DM["crimson"], "Genetic": DM["blue"], "Cytokine": DM["teal"], "Clinical": DM["purple"]}
     label_offsets = {
-        "sciplex": (12, -1, "left", "center"),
-        "emeraldbay": (12, -2, "left", "center"),
-        "tahoe": (12, 6, "left", "bottom"),
-        "dong": (-14, -6, "right", "top"),
-        "tisch": (-14, 6, "right", "bottom"),
-        "k562": (-18, 2, "right", "center"),
-        "jurkat": (10, 14, "left", "bottom"),
-        "norman": (17, -6, "left", "top"),
-        "vcc": (-13, -12, "right", "top"),
-        "rpe1": (-18, 7, "right", "bottom"),
-        "hepg2": (15, 7, "left", "bottom"),
-        "parse": (12, 0, "left", "center"),
-        "l1000": (-13, 0, "right", "center"),
+        "sciplex": (10, -1, "left", "center"),
+        "emeraldbay": (10, -2, "left", "center"),
+        "tahoe": (11, 2, "left", "center"),
+        "dong": (-10, 0, "right", "center"),
+        "tisch": (-11, 6, "right", "bottom"),
+        "k562": (-14, 2, "right", "center"),
+        "jurkat": (12, 9, "left", "bottom"),
+        "norman": (13, 0, "left", "center"),
+        "vcc": (10, -11, "left", "top"),
+        "rpe1": (-13, 8, "right", "bottom"),
+        "hepg2": (13, 7, "left", "bottom"),
+        "parse": (11, 0, "left", "center"),
+        "l1000": (-12, 0, "right", "center"),
     }
     sorted_meta = sorted(assay_meta, key=lambda m: (mod_order.get(m["modality"], 99), m["decoder"]))
     plotted = set()
@@ -551,22 +554,26 @@ def make_fig3(assay_meta: list[dict], pair_rows: list[dict]) -> None:
             arrowprops=dict(arrowstyle="-", color=DM["slate"], lw=0.6, alpha=0.8, shrinkA=0, shrinkB=2.5),
             zorder=5,
         )
-    ax1.set_xscale("log")
+
+    ax1.set_xscale("linear")
+    ax1.set_xlim(0.0, 3.05)
+    ax1.set_xticks([0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0])
+    ax1.set_xticklabels(["0.0", "0.5", "1.0", "1.5", "2.0", "2.5", "3.0"], fontsize=7.0)
+    ax1.xaxis.set_minor_locator(MultipleLocator(0.25))
+    ax1.tick_params(axis="x", which="minor", length=2.2, color=DM["slate"])
+
     ax1.set_yscale("log")
-    ax1.set_xlim(0.20, 3.30)
-    ax1.set_ylim(0.00095, 0.48)
-    xticks = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
-    ax1.set_xticks(xticks)
-    ax1.set_xticklabels(["0.25", "0.5", "0.75", "1.0", "1.5", "2.0", "3.0"])
-    yticks = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4]
-    ax1.set_yticks(yticks)
-    ax1.set_yticklabels(["0.001", "0.002", "0.005", "0.01", "0.02", "0.05", "0.1", "0.2", "0.4"])
-    ax1.minorticks_off()
-    ax1.xaxis.set_minor_formatter(NullFormatter())
+    ax1.set_ylim(1e-3, 1.0)
+    ax1.set_yticks([1e-3, 1e-2, 1e-1, 1.0])
+    ax1.yaxis.set_major_formatter(LogFormatterMathtext(base=10.0))
+    ax1.yaxis.set_minor_locator(LogLocator(base=10.0, subs=tuple(range(2, 10))))
     ax1.yaxis.set_minor_formatter(NullFormatter())
-    ax1.set_xlabel(r"Baseline Expression Dispersion $\sigma_{x,\mathrm{base}}$ (log scale)")
-    ax1.set_ylabel(r"Mean Perturbation Shift $|\bar{\Delta}_{\mathrm{global}}|$ (log scale)")
-    ax1.set_title("b  11-Fold Dispersion & 208-Fold Shift Span", loc="left", pad=6, fontsize=8.6)
+    ax1.tick_params(axis="y", which="major", labelsize=7.2)
+    ax1.tick_params(axis="y", which="minor", length=2.2, color=DM["slate"])
+
+    ax1.set_xlabel(r"Baseline Expression Dispersion $\sigma_{x,\mathrm{base}}$", fontsize=8.0)
+    ax1.set_ylabel(r"Mean Perturbation Shift $|\bar{\Delta}_{\mathrm{global}}|$", fontsize=8.0)
+    ax1.set_title("b  11-Fold Dispersion & 208-Fold Shift Span", loc="left", pad=6, fontsize=8.8)
     ax1.legend(
         title="Assay Modality",
         loc="upper left",
