@@ -8,9 +8,9 @@
 
 ---
 
-## Supplementary Note S1: Token Vocabulary and Architecture Audit
+## Supplementary Note S1: Verified Token Vocabulary & Architecture Audit
 
-All tokenization and model geometry constants supporting **Sections 2.1–2.2** and **Figure 1** of the main manuscript (*FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models*) were measured directly from `shared/hf_assets/tokenizer.json`, `config.json`, `results/gene_token_registry.json`, and `src/flash_cellgemma/logit_extractor.py`. Because Gemma 4 E4B maps every protein-coding human gene to a single token ID, full-transcriptome probabilities can be extracted in two single-token forward passes without generating text:
+All tokenization and model geometry constants supporting Sections 2.1–2.2 and Figure 1 of the main manuscript (*FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models*) were audited directly against `shared/hf_assets/tokenizer.json`, `config.json`, `results/gene_token_registry.json`, and `src/flash_cellgemma/logit_extractor.py`:
 
 - **Total Model Vocabulary:** `vocab_size = 282,240`, partitioned into:
   1. 262,144 base Gemma 4 tokens (`0..262,143`),
@@ -25,9 +25,9 @@ All tokenization and model geometry constants supporting **Sections 2.1–2.2** 
 
 ---
 
-## Supplementary Note S2: Stratified Screen Results and Paired Statistical Tests (*n* = 84 Unseen; *n* = 96 Paired Active)
+## Supplementary Note S2: Complete Statistical Test & Ablation Tables (*n* = 84 Unseen; *n* = 96 Paired Active)
 
-**Supplementary Table S1** breaks down ranking and correlation performance across all five perturbation screens (*n* = 96 paired active perturbations total). We separate the 12 SciPlex 3 drugs as an in-corpus assay reference because SciPlex 3 compounds appear in CellGemma's released fine-tuning corpus under an undisclosed split, leaving 84 strictly unseen zero-shot perturbations for primary significance testing (**Table 1** and **Supplementary Table S2**). **Supplementary Table S2** reports paired two-sided Wilcoxon signed-rank tests with Benjamini–Hochberg FDR correction across the 84 unseen perturbations.
+These stratified breakdowns and paired Wilcoxon signed-rank tests expand Table 1, Section 4.1, and Figure 2 of the main manuscript.
 
 ### Supplementary Table S1 | Per-Dataset Stratified Performance Across 5 Held-Out Perturbation Screens (*n* = 96)
 
@@ -58,9 +58,9 @@ All tokenization and model geometry constants supporting **Sections 2.1–2.2** 
 
 ---
 
-## Supplementary Note S3: 13-Domain Distillation and Real `.h5ad` Decoder Transfer Tables
+## Supplementary Note S3: Complete 13-Domain & Real `.h5ad` Decoder Transfer Tables (H2)
 
-**Supplementary Tables S3 and S4** support **Section 2.3**, **Section 4.2**, and **Figures 3–4**. In Part A (**Supplementary Table S3**), models are distilled against the outputs of the 13 pretrained Stage-2 decoder MLPs across 520 probe conditions under two out-of-domain protocols: **leave-one-dataset-out (LODO)**, which withholds one target dataset while keeping related assays in training, and **leave-platform-out (LPO)**, which withholds all sister cell lines sharing an assay family. Singleton platforms with distinct dynamic ranges (marked with `Singleton Platform = 1`) have identical LODO and LPO splits. Part B (**Supplementary Table S4**) tests direct reconstruction error on 240 held-out experimental `.h5ad` perturbation profiles across six datasets.
+The domain-level teacher distillation and held-out `.h5ad` tables below (evaluating both leave-one-dataset-out, LODO, and leave-platform-out, LPO, where sister lines from the same assay family are withheld) support Section 2.3, Section 4.2, and Figures 3–4 of the main manuscript.
 
 ### Supplementary Table S3 | Part A: 13-Domain Teacher-MLP Functional Distillation (520 Probe Conditions; `UnifiedAssayDecoder` = 22,982 params)
 
@@ -94,9 +94,9 @@ All tokenization and model geometry constants supporting **Sections 2.1–2.2** 
 
 ---
 
-## Supplementary Note S4: Matched Active-versus-Inert Hit Discovery
+## Supplementary Note S4: Full-Gene Conformal Risk Control & De-Confounded Hit Discovery (H3)
 
-**Supplementary Table S5** complements **Table 2**, **Section 2.4**, **Section 4.3**, and **Figure 5** by testing how well perturbation-level summary statistics distinguish active perturbations from true zero-DEG negative controls (`is_active = 0`). Replogle RPE1 is excluded from matched Eq. M.15 Z-scoring (*n* = 108 matched vs. *n* = 128 total) because Replogle's RPE1 screen profiled essential genes and contains zero inert knockdowns.
+These stratified active-vs.-inert metrics complement Table 2, Section 2.4, Section 4.3, and Figure 5 of the main manuscript.
 
 ### Supplementary Table S5 | De-Confounded Matched Active-vs-Inert Hit Discovery (*n* = 128 Test Conditions; *n* = 108 Matched A549 + K562)
 
