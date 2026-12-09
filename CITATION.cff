@@ -18,6 +18,17 @@ keywords:
   - logit extraction
   - conformal risk control
   - cross-assay decoding
+preferred-citation:
+  type: article
+  title: "FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models"
+  authors:
+    - family-names: Rocha-Gomes
+      given-names: João
+      orcid: "https://orcid.org/0000-0002-8306-4952"
+  journal: "bioRxiv"
+  doi: "10.64898/2026.12.06.771728"
+  url: "https://www.biorxiv.org/content/10.64898/2026.12.06.771728v1"
+  year: 2026
 references:
   - type: article
     title: "FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models"
@@ -25,6 +36,7 @@ references:
       - family-names: Rocha-Gomes
         given-names: João
         orcid: "https://orcid.org/0000-0002-8306-4952"
-    doi: "10.5281/zenodo.24902490"
-    url: "https://github.com/jonugos/flash-cellgemma"
+    journal: "bioRxiv"
+    doi: "10.64898/2026.12.06.771728"
+    url: "https://www.biorxiv.org/content/10.64898/2026.12.06.771728v1"
     year: 2026

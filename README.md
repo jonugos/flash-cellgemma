@@ -1,8 +1,8 @@
 # FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902490.svg)](https://doi.org/10.5281/zenodo.24902490)
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-2026.12.06.771728-B31B1B.svg)](https://doi.org/10.64898/2026.12.06.771728) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902490.svg)](https://doi.org/10.5281/zenodo.24902490)
 
-Reproducible software package, cross-assay decoder checkpoints, benchmark tables, vector figures, and preprint manuscript for **FlashCellGemma** (*FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models*; Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902490`, `v1.0.0` DOI `https://doi.org/10.5281/zenodo.24902491`).
+Reproducible software package, cross-assay decoder checkpoints, benchmark tables, vector figures, and preprint manuscript for **FlashCellGemma** (*FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models*; bioRxiv DOI `https://doi.org/10.64898/2026.12.06.771728`, Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902490`, `v1.0.0` DOI `https://doi.org/10.5281/zenodo.24902491`).
 
 > **Author:** João Rocha-Gomes, MD, MSc (RISE-Health, Faculty of Medicine, University of Porto · ORCID `https://orcid.org/0000-0002-8306-4952`).
 
