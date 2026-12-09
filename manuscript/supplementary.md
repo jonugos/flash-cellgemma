@@ -114,7 +114,7 @@ With $n_{\mathrm{null}} = 12$ real inert calibration controls per modality ($p_{
 
 ## Reproducibility Ledger
 
-All scripts, checkpoints, and outputs are self-contained inside `https://github.com/jonugos/flash-cellgemma` (Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902490`; v1.0.0 `https://doi.org/10.5281/zenodo.24902491`):
+All scripts, checkpoints, and outputs are self-contained inside `https://github.com/jonugos/flash-cellgemma` (bioRxiv DOI `https://doi.org/10.64898/2026.12.06.771728`; Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902490`; v1.0.0 `https://doi.org/10.5281/zenodo.24902491`):
 - `src/setup_fonts.py`: Automated static DM Sans font installation (`assets/fonts/`).
 - `src/prepare_real_eval_splits.py`: Training-disjoint 200-condition evaluation split builder (`results/eval_split_manifest.json`).
 - `src/flash_cellgemma/{logit_extractor,unified_decoder,conformal,metrics}.py`: Core single-pass extractor, `UnifiedAssayDecoder`, full-gene `MondrianConformalCalibrator`, `MondrianRiskControlCalibrator`, `PerturbationNullCalibrator`, and `cell-eval` metrics.

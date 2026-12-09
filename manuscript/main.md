@@ -159,7 +159,7 @@ Several operational boundaries guide deployment and future work. First, out-of-d
 
 ## Declarations & Data Availability
 
-- **Code & Data Availability:** The complete `FlashCellGemma` package, single-pass extractor, `UnifiedAssayDecoder`, conformal calibrators, and reproducibility scripts are publicly available under the MIT License at `https://github.com/jonugos/flash-cellgemma` (Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902490`; v1.0.0 `https://doi.org/10.5281/zenodo.24902491`). All underlying perturbation screens and pretrained weights are publicly available (CellGemma `google/cellgemma-e4b`; Tahoe-100M; SciPlex 3; Replogle Perturb-seq; Norman CRISPRa; PIE generalization splits).
+- **Code & Data Availability:** The complete `FlashCellGemma` package, single-pass extractor, `UnifiedAssayDecoder`, conformal calibrators, and reproducibility scripts are publicly available under the MIT License at `https://github.com/jonugos/flash-cellgemma` (preprint DOI `https://doi.org/10.64898/2026.12.06.771728`; Zenodo Concept DOI `https://doi.org/10.5281/zenodo.24902490`; v1.0.0 `https://doi.org/10.5281/zenodo.24902491`). All underlying perturbation screens and pretrained weights are publicly available (CellGemma `google/cellgemma-e4b`; Tahoe-100M; SciPlex 3; Replogle Perturb-seq; Norman CRISPRa; PIE generalization splits).
 - **Funding:** The author received no specific funding for this work.
 - **Competing Interests:** J.R.G. reports a current role with Tandem Health and a former role with Ada Health, both outside the submitted work; neither organization had any role in the study design, data collection and analysis, decision to publish, or preparation of the manuscript.
 - **Ethics Statement:** Not applicable; all analyses use publicly available, de-identified perturbation datasets and open model weights.
@@ -174,7 +174,7 @@ Several operational boundaries guide deployment and future work. First, out-of-d
 4. Cui, H. et al. scGPT: toward building a foundation model for single-cell multi-omics using generative AI. *Nature Methods* **21**, 1470–1480 (2024). https://doi.org/10.1038/s41592-024-02201-0
 5. Hao, M. et al. Large-scale foundation model on single-cell transcriptomics. *Nature Methods* **21**, 1481–1491 (2024). https://doi.org/10.1038/s41592-024-02305-7
 6. Bunne, C. et al. How to build the virtual cell with artificial intelligence: Priorities and opportunities. *Cell* **187**, 7045–7063 (2024). https://doi.org/10.1016/j.cell.2024.11.015
-7. Rocha-Gomes, J. Benchmark Shortcuts, Literature Bias, and Clinical Confounding in Virtual-Cell Foundation Models. *Zenodo* (2026). https://doi.org/10.5281/zenodo.24902487
+7. Rocha-Gomes, J. Benchmark Shortcuts, Literature Bias, and Clinical Confounding in Virtual-Cell Foundation Models. *bioRxiv* (2026). https://doi.org/10.64898/2026.12.06.771718 (code and benchmark archive: https://doi.org/10.5281/zenodo.24902487)
 8. Zhang, J. et al. Tahoe-100M: A Giga-Scale Single-Cell Perturbation Atlas for Context-Dependent Gene Function and Cellular Modeling. *bioRxiv* (2025). https://doi.org/10.1101/2025.02.20.639398
 9. Srivatsan, S. R. et al. Massively multiplex chemical transcriptomics at single-cell resolution. *Science* **367**, 45–51 (2020). https://doi.org/10.1126/science.aax6234
 10. Subramanian, A. et al. A Next Generation Connectivity Map: L1000 Platform and the First 1,000,000 Profiles. *Cell* **171**, 1437–1452.e17 (2017). https://doi.org/10.1016/j.cell.2017.10.049

@@ -40,3 +40,12 @@ references:
     doi: "10.64898/2026.12.06.771728"
     url: "https://www.biorxiv.org/content/10.64898/2026.12.06.771728v1"
     year: 2026
+  - type: dataset
+    title: "FlashCellGemma (Code, Decoder Checkpoints, Tables, and Figures)"
+    authors:
+      - family-names: Rocha-Gomes
+        given-names: João
+        orcid: "https://orcid.org/0000-0002-8306-4952"
+    doi: "10.5281/zenodo.24902490"
+    url: "https://github.com/jonugos/flash-cellgemma"
+    year: 2026
