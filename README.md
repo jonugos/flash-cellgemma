@@ -14,14 +14,31 @@ Reproducible software package, cross-assay decoder checkpoints, benchmark tables
 - [`results/`](results/master_statistical_tables.md): Verified cross-assay transfer tables, paired GPU evaluation summaries, conformal calibration curves, and safe `weights_only=True` LPO `UnifiedAssayDecoder` checkpoints (`results/unified_checkpoints/`).
 - [`figures/`](figures/fig1_architecture_pareto.png): All 5 publication figures (`fig1`–`fig5`) in lossless vector `.pdf` (`Type3 = 0`) and `300 DPI` `.png`.
 
-## Environment Setup & Reproduction
+## System Requirements, Installation & Reproduction
 
+### System & Hardware Requirements
+- **Operating System:** Tested on Windows 11 (64-bit) and Linux (`x86_64`) with Python `>= 3.11` (verified on Python `3.13`).
+- **Software Dependencies:** Core dependencies pinned in [`pyproject.toml`](pyproject.toml) (`numpy>=1.26`, `scipy>=1.13`, `pandas>=2.2`, `scikit-learn>=1.5`, `anndata>=0.10`, `scanpy>=1.10`, `statsmodels>=0.14`, `matplotlib>=3.9`, `seaborn>=0.13`, `safetensors>=0.4`, `huggingface-hub>=0.25`, `typst>=0.15`; optional `[llm]` stack `torch>=2.5`, `transformers>=4.49`, `accelerate>=1.0`, `bitsandbytes>=0.45`, `peft>=0.13`).
+- **Hardware:** Any standard CPU desktop (`>= 8 GB` RAM) reproduces all statistical tables, figure assets, and submission PDFs from archived evaluation outputs; live 4-bit NF4 `google/cellgemma-e4b` inference and `10`-rollout comparison benchmarks require an `8 GB` VRAM CUDA GPU with `>= 32 GB` host RAM.
+
+### Installation (Typical time: ~2–3 minutes)
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .\.venv\Scripts\activate
-pip install -e ".[core,llm]"
+pip install -e ".[core,pdf]"
+# Optional, for live 4-bit GPU extraction and AR baselines:
+# pip install -e ".[core,pdf,llm]"
 ```
 
+### Quick Demo (Expected runtime: < 30 seconds on CPU)
+```powershell
+.\.venv\Scripts\python.exe src\export_master_tables.py
+.\.venv\Scripts\python.exe src\generate_figures.py
+.\.venv\Scripts\python.exe scripts\build_submission_pdfs.py
+```
+- **Expected Output:** Generates [`results/master_statistical_tables.md`](results/master_statistical_tables.md), lossless vector/300-DPI figures (`figures/fig1`–`fig5`), and compiles [`submissions/Manuscript_B_FlashCellGemma.pdf`](submissions/Manuscript_B_FlashCellGemma.pdf) alongside [`submissions/Supplementary_B_FlashCellGemma.pdf`](submissions/Supplementary_B_FlashCellGemma.pdf).
+
+### Full Reproduction Instructions (End-to-End Pipeline)
 ```powershell
 .\.venv\Scripts\python.exe src\prepare_real_eval_splits.py
 .\.venv\Scripts\python.exe src\run_lodo_decoder_benchmark.py
